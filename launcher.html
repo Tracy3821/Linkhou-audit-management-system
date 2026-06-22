@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>灵猴机器人 — 项目启动台</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0A1628;
+      --blue: #0066CC;
+      --ai-purple: #7C3AED;
+      --green: #16A34A;
+      --amber: #F59E0B;
+      --red: #DC2626;
+      --teal: #0891B2;
+      --bg: #F0F4F8;
+      --surface: #FFFFFF;
+      --border: #E2E8F0;
+      --text: #1E293B;
+      --text-muted: #94A3B8;
+    }
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      color: var(--text);
+    }
+
+    /* Header */
+    .header {
+      background: var(--navy);
+      padding: 32px 48px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(124,58,237,.3) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .header-brand {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 20px;
+    }
+    .header-logo {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, #7C3AED, #0066CC);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; color: #fff;
+    }
+    .header-title { font-size: 22px; font-weight: 800; color: #fff; }
+    .header-sub { font-size: 11px; color: #7A9CC4; text-transform: uppercase; letter-spacing: .08em; margin-top: 2px; }
+    .header-desc {
+      font-size: 14px; color: #7A9CC4; max-width: 600px; line-height: 1.6;
+    }
+    .header-stats {
+      display: flex; gap: 24px; margin-top: 20px;
+    }
+    .header-stat { text-align: center; }
+    .header-stat-num { font-size: 24px; font-weight: 800; color: #fff; }
+    .header-stat-label { font-size: 11px; color: #7A9CC4; margin-top: 2px; }
+
+    /* Main */
+    .main { padding: 32px 48px; max-width: 1200px; margin: 0 auto; }
+
+    /* Section */
+    .section-title {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .1em; color: var(--text-muted);
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+    }
+    .section-title::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+
+    /* Project Grid */
+    .project-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 16px; margin-bottom: 32px;
+    }
+    .project-card {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,.06);
+      cursor: pointer;
+      transition: all .2s;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--card-color, var(--blue));
+    }
+    .project-card:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,.12);
+      transform: translateY(-2px);
+      border-color: var(--card-color, var(--blue));
+    }
+    .project-card-header {
+      display: flex; align-items: flex-start; gap: 14px;
+      margin-bottom: 12px;
+    }
+    .project-icon {
+      width: 46px; height: 46px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+      background: var(--icon-bg, #E8F0FA);
+      color: var(--card-color, var(--blue));
+    }
+    .project-name { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+    .project-type { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; }
+    .project-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.6; margin-bottom: 14px; }
+    .project-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .project-tag {
+      font-size: 10.5px; font-weight: 600; padding: 2px 8px;
+      border-radius: 4px; background: var(--icon-bg, #E8F0FA);
+      color: var(--card-color, var(--blue));
+    }
+    .project-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 12px; border-top: 1px solid var(--border);
+    }
+    .project-status {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 11.5px; font-weight: 600;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; }
+    .project-open {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 12px; font-weight: 600;
+      color: var(--card-color, var(--blue));
+      opacity: 0; transition: opacity .2s;
+    }
+    .project-card:hover .project-open { opacity: 1; }
+    .project-updated { font-size: 11px; color: var(--text-muted); }
+
+    /* Data Files */
+    .data-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 12px; margin-bottom: 32px;
+    }
+    .data-card {
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; gap: 12px;
+      cursor: pointer; transition: all .15s;
+      text-decoration: none; color: inherit;
+    }
+    .data-card:hover { border-color: var(--green); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+    .data-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; flex-shrink: 0;
+    }
+    .data-name { font-size: 13px; font-weight: 600; color: var(--navy); }
+    .data-desc { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+    .data-size { font-size: 11px; color: var(--text-muted); margin-left: auto; }
+
+    /* Quick Actions */
+    .quick-actions {
+      display: flex; gap: 10px; margin-bottom: 32px; flex-wrap: wrap;
+    }
+    .quick-btn {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 10px;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text-mid); transition: all .15s; text-decoration: none;
+    }
+    .quick-btn:hover { border-color: var(--blue); color: var(--blue); background: #E8F0FA; }
+    .quick-btn .fas { font-size: 14px; }
+
+    /* Footer */
+    .footer {
+      text-align: center; padding: 24px;
+      font-size: 12px; color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      margin-top: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .project-grid { grid-template-columns: repeat(2, 1fr); }
+      .main { padding: 24px; }
+      .header { padding: 24px; }
+    }
+    @media (max-width: 600px) {
+      .project-grid { grid-template-columns: 1fr; }
+      .data-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-brand">
+      <div class="header-logo"><i class="fas fa-robot"></i></div>
+      <div>
+        <div class="header-title">灵猴机器人 · 项目启动台</div>
+        <div class="header-sub">Linghou Robotics · Project Launcher</div>
+      </div>
+    </div>
+    <div class="header-desc">所有项目集中管理，点击卡片即可直接打开对应系统。包含内部审计、AI工作流、生产看板等核心系统。</div>
+    <div class="header-stats">
+      <div class="header-stat"><div class="header-stat-num">3</div><div class="header-stat-label">应用系统</div></div>
+      <div class="header-stat"><div class="header-stat-num">4</div><div class="header-stat-label">数据文件</div></div>
+      <div class="header-stat"><div class="header-stat-num">2025</div><div class="header-stat-label">财务年度</div></div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+
+    <!-- Quick Actions -->
+    <div class="section-title"><i class="fas fa-bolt"></i> 快速操作</div>
+    <div class="quick-actions">
+      <a href="index.html" class="quick-btn"><i class="fas fa-shield-alt" style="color:#0066CC;"></i> 打开审计系统</a>
+      <a href="ai-workflow/index.html" class="quick-btn"><i class="fas fa-magic" style="color:#7C3AED;"></i> 打开AI工作流</a>
+      <a href="production-dashboard/index.html" class="quick-btn"><i class="fas fa-industry" style="color:#0891B2;"></i> 打开生产看板</a>
+      <a href="financial-data/suzhou_linghou_financial_notes_2025.json" class="quick-btn"><i class="fas fa-file-code" style="color:#16A34A;"></i> 财务数据JSON</a>
+      <a href="financial-data/suzhou_linghou_financial_notes_2025.csv" class="quick-btn"><i class="fas fa-file-csv" style="color:#F59E0B;"></i> 财务数据CSV</a>
+    </div>
+
+    <!-- Applications -->
+    <div class="section-title"><i class="fas fa-th-large"></i> 应用系统</div>
+    <div class="project-grid">
+
+      <!-- Audit System -->
+      <a href="index.html" class="project-card" style="--card-color:#0066CC;--icon-bg:#E8F0FA;">
+        <div class="project-card-header">
+          <div class="project-icon"><i class="fas fa-shield-alt"></i></div>
+          <div>
+            <div class="project-name">内部审计管理系统</div>
+            <div class="project-type">Internal Audit System</div>
+          </div>
+        </div>
+        <div class="project-desc">苏州灵猴机器人有限公司内部审计平台，涵盖财务、采购、生产、人员、IT等10+审计模块，含闭环整改工作流和双签核审批。</div>
+        <div class="project-tags">
+          <span class="project-tag">财务审计</span>
+          <span class="project-tag">采购审计</span>
+          <span class="project-tag">闭环整改</span>
+          <span class="project-tag">风险预警</span>
+        </div>
+        <div class="project-footer">
+          <div class="project-status">
+            <div class="status-dot" style="background:#16A34A;"></div>
+            <span style="color:#16A34A;">运行中</span>
+          </div>
+          <div class="project-open"><i class="fas fa-external-link-alt"></i> 打开</div>
+          <div class="project-updated">最近更新：2026-06-15</div>
+        </div>
+      </a>
+
+      <!-- AI Workflow -->
+      <a href="ai-workflow/index.html" class="project-card" style="--card-color:#7C3AED;--icon-bg:#EDE9FE;">
+        <div class="project-card-header">
+          <div class="project-icon"><i class="fas fa-magic"></i></div>
+          <div>
+            <div class="project-name">AI智能工作流平台</div>
+            <div class="project-type">AI Workflow Platform</div>
+          </div>
+        </div>
+        <div class="project-desc">横向工作流底座，串联研发、产品、销售、交付全流程。客户提需求后AI自动生成方案，确认后自动触发研发打样，全程AI驱动。</div>
+        <div class="project-tags">
+          <span class="project-tag">AI方案引擎</span>
+          <span class="project-tag">需求→交付</span>
+          <span class="project-tag">知识库</span>
+          <span class="project-tag">管理驾驶舱</span>
+        </div>
+        <div class="project-footer">
+          <div class="project-status">
+            <div class="status-dot" style="background:#16A34A;"></div>
+            <span style="color:#16A34A;">运行中</span>
+          </div>
+          <div class="project-open"><i class="fas fa-external-link-alt"></i> 打开</div>
+          <div class="project-updated">最近更新：2026-06-15</div>
+        </div>
+      </a>
+
+      <!-- Production Dashboard -->
+      <a href="production-dashboard/index.html" class="project-card" style="--card-color:#0891B2;--icon-bg:#E0F2FE;">
+        <div class="project-card-header">
+          <div class="project-icon"><i class="fas fa-industry"></i></div>
+          <div>
+            <div class="project-name">生产运营看板</div>
+            <div class="project-type">Production Dashboard</div>
+          </div>
+        </div>
+        <div class="project-desc">实时生产运营监控看板，展示各产线OEE、产量、质量、设备状态等核心指标，支持工单管理和班次切换。</div>
+        <div class="project-tags">
+          <span class="project-tag">OEE监控</span>
+          <span class="project-tag">产线看板</span>
+          <span class="project-tag">工单管理</span>
+          <span class="project-tag">实时数据</span>
+        </div>
+        <div class="project-footer">
+          <div class="project-status">
+            <div class="status-dot" style="background:#16A34A;"></div>
+            <span style="color:#16A34A;">运行中</span>
+          </div>
+          <div class="project-open"><i class="fas fa-external-link-alt"></i> 打开</div>
+          <div class="project-updated">最近更新：2026-06-14</div>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- Data Files -->
+    <div class="section-title"><i class="fas fa-database"></i> 数据文件</div>
+    <div class="data-grid">
+      <a href="financial-data/suzhou_linghou_financial_notes_2025.json" class="data-card">
+        <div class="data-icon" style="background:#DCFCE7;color:#16A34A;"><i class="fas fa-file-code"></i></div>
+        <div>
+          <div class="data-name">财务报表附注 2025 (JSON)</div>
+          <div class="data-desc">苏州灵猴机器人 · 5.20–5.40节 · 22个章节 · 结构化数据</div>
+        </div>
+        <div class="data-size">JSON</div>
+      </a>
+      <a href="financial-data/suzhou_linghou_financial_notes_2025.csv" class="data-card">
+        <div class="data-icon" style="background:#FEF3C7;color:#F59E0B;"><i class="fas fa-file-csv"></i></div>
+        <div>
+          <div class="data-name">财务报表附注 2025 (CSV)</div>
+          <div class="data-desc">苏州灵猴机器人 · 229行数据 · 适合Excel导入分析</div>
+        </div>
+        <div class="data-size">CSV</div>
+      </a>
+    </div>
+
+    <!-- Task Log -->
+    <div class="section-title"><i class="fas fa-history"></i> 任务记录</div>
+    <div style="background:var(--surface);border-radius:12px;border:1px solid var(--border);overflow:hidden;margin-bottom:32px;">
+      <table style="width:100%;border-collapse:collapse;font-size:13px;">
+        <thead>
+          <tr style="background:#F8FAFC;">
+            <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#94A3B8;border-bottom:1px solid var(--border);">日期</th>
+            <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#94A3B8;border-bottom:1px solid var(--border);">任务</th>
+            <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#94A3B8;border-bottom:1px solid var(--border);">输出</th>
+            <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#94A3B8;border-bottom:1px solid var(--border);">状态</th>
+            <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#94A3B8;border-bottom:1px solid var(--border);">操作</th>
+          </tr>
+        </thead>
+        <tbody id="taskLog">
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:12px 16px;color:#94A3B8;white-space:nowrap;">2026-06-15</td>
+            <td style="padding:12px 16px;"><strong style="color:#1E293B;">AI智能工作流平台</strong><br><span style="font-size:11.5px;color:#94A3B8;">构建灵猴机器人端到端AI工作流底座，串联研发、产品、销售、交付全流程</span></td>
+            <td style="padding:12px 16px;"><a href="ai-workflow/index.html" style="color:#7C3AED;font-weight:600;text-decoration:none;display:flex;align-items:center;gap:4px;"><i class="fas fa-magic"></i> ai-workflow/</a></td>
+            <td style="padding:12px 16px;"><span style="background:#DCFCE7;color:#16A34A;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700;">已完成</span></td>
+            <td style="padding:12px 16px;"><a href="ai-workflow/index.html" style="color:#0066CC;font-size:12px;text-decoration:none;font-weight:600;">打开 →</a></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:12px 16px;color:#94A3B8;white-space:nowrap;">2026-06-15</td>
+            <td style="padding:12px 16px;"><strong style="color:#1E293B;">闭环整改模块</strong><br><span style="font-size:11.5px;color:#94A3B8;">在审计系统中新增闭环整改功能，含下拉选择风险项、原因说明、整改措施、双签核审批流程</span></td>
+            <td style="padding:12px 16px;"><a href="index.html" style="color:#0066CC;font-weight:600;text-decoration:none;display:flex;align-items:center;gap:4px;"><i class="fas fa-tasks"></i> index.html</a></td>
+            <td style="padding:12px 16px;"><span style="background:#DCFCE7;color:#16A34A;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700;">已完成</span></td>
+            <td style="padding:12px 16px;"><a href="index.html" style="color:#0066CC;font-size:12px;text-decoration:none;font-weight:600;">打开 →</a></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:12px 16px;color:#94A3B8;white-space:nowrap;">2026-06-14</td>
+            <td style="padding:12px 16px;"><strong style="color:#1E293B;">漏洞总结及对策方案</strong><br><span style="font-size:11.5px;color:#94A3B8;">在审计总览页面新增高风险/中风险漏洞汇总表格，含对策方案、责任部门、整改期限</span></td>
+            <td style="padding:12px 16px;"><a href="index.html" style="color:#0066CC;font-weight:600;text-decoration:none;display:flex;align-items:center;gap:4px;"><i class="fas fa-shield-alt"></i> index.html</a></td>
+            <td style="padding:12px 16px;"><span style="background:#DCFCE7;color:#16A34A;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700;">已完成</span></td>
+            <td style="padding:12px 16px;"><a href="index.html" style="color:#0066CC;font-size:12px;text-decoration:none;font-weight:600;">打开 →</a></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:12px 16px;color:#94A3B8;white-space:nowrap;">2026-06-14</td>
+            <td style="padding:12px 16px;"><strong style="color:#1E293B;">财务报表附注数据提取</strong><br><span style="font-size:11.5px;color:#94A3B8;">从2025年财务报表附注图片中提取结构化数据（5.20–5.40节），生成JSON和CSV文件</span></td>
+            <td style="padding:12px 16px;"><a href="financial-data/suzhou_linghou_financial_notes_2025.json" style="color:#16A34A;font-weight:600;text-decoration:none;display:flex;align-items:center;gap:4px;"><i class="fas fa-file-code"></i> financial-data/</a></td>
+            <td style="padding:12px 16px;"><span style="background:#DCFCE7;color:#16A34A;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700;">已完成</span></td>
+            <td style="padding:12px 16px;"><a href="financial-data/suzhou_linghou_financial_notes_2025.json" style="color:#0066CC;font-size:12px;text-decoration:none;font-weight:600;">查看 →</a></td>
+          </tr>
+          <tr>
+            <td style="padding:12px 16px;color:#94A3B8;white-space:nowrap;">2026-06-14</td>
+            <td style="padding:12px 16px;"><strong style="color:#1E293B;">内部审计管理系统</strong><br><span style="font-size:11.5px;color:#94A3B8;">构建苏州灵猴机器人内部审计系统，含财务、采购、生产、人员、IT等10+模块</span></td>
+            <td style="padding:12px 16px;"><a href="index.html" style="color:#0066CC;font-weight:600;text-decoration:none;display:flex;align-items:center;gap:4px;"><i class="fas fa-shield-alt"></i> index.html</a></td>
+            <td style="padding:12px 16px;"><span style="background:#DCFCE7;color:#16A34A;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700;">已完成</span></td>
+            <td style="padding:12px 16px;"><a href="index.html" style="color:#0066CC;font-size:12px;text-decoration:none;font-weight:600;">打开 →</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    苏州灵猴机器人有限公司 · 项目启动台 · 所有项目均在本地运行，无需网络连接
+  </div>
+
+</body>
+</html>
